@@ -1,0 +1,70 @@
+# ==============================================================================
+# packet_db.yml - Ragnarok Online Packet Database
+# 버전: 1.1
+# 작성일: 2026-05-30
+# ==============================================================================
+# 설계 원칙:
+# 1. 분석이 완료된 패킷만 등록
+# 2. 패킷마다 구조가 다를 수 있으므로 최대한 유연하게 설계
+# 3. fields는 선택사항 (없어도 됨)
+# 4. category로 그룹화하여 관리 용이하게
+# ==============================================================================
+
+0x0087:
+  name: "ZC_NOTIFY_PLAYERMOVE"
+  category: "Movement"
+  length: 12
+  direction: "S→C"
+  description: "서버로부터 플레이어 이동 동기화"
+  importance: "High"
+  last_updated: "2026-05-30"
+  fields:
+    - name: "packet_id"
+      offset: 0
+      size: 2
+      type: "uint16"
+    - name: "start_time"
+      offset: 2
+      size: 4
+      type: "uint32"
+    - name: "start_pos"
+      offset: 6
+      size: 3
+      type: "packed_coord"
+    - name: "end_pos"
+      offset: 9
+      size: 3
+      type: "packed_coord"
+
+0x035F:
+  name: "CZ_REQUEST_MOVE"
+  category: "Movement"
+  length: 6
+  direction: "C→S"
+  description: "클라이언트 → 서버 이동 요청 (마우스 클릭 이동)"
+  importance: "High"
+  last_updated: "2026-05-30"
+  fields:
+    - name: "packet_id"
+      offset: 0
+      size: 2
+      type: "uint16"
+    - name: "dest_pos"
+      offset: 2
+      size: 3
+      type: "packed_coord"
+    - name: "unknown"
+      offset: 5
+      size: 1
+      type: "uint8"
+
+# 앞으로 추가될 패킷 예시
+# 0x009F:
+#   name: "ZC_NOTIFY_GROUNDSKILL"
+#   category: "Skill"
+#   length: "variable"
+#   direction: "S→C"
+#   description: "스킬 이펙트 표시"
+#   importance: "Medium"
+#   last_updated: "2026-..."
+#   fields: []
