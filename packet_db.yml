@@ -1,13 +1,12 @@
 # ==============================================================================
 # packet_db.yml - Ragnarok Online Packet Database
-# 버전: 1.1
+# 버전: 1.2
 # 작성일: 2026-05-30
 # ==============================================================================
 # 설계 원칙:
 # 1. 분석이 완료된 패킷만 등록
-# 2. 패킷마다 구조가 다를 수 있으므로 최대한 유연하게 설계
-# 3. fields는 선택사항 (없어도 됨)
-# 4. category로 그룹화하여 관리 용이하게
+# 2. fields는 Raw hex 분석 기반으로 점차 채움
+# 3. category로 그룹화
 # ==============================================================================
 
 0x0087:
@@ -15,8 +14,8 @@
   category: "Movement"
   length: 12
   direction: "S→C"
-  description: "서버로부터 플레이어 이동 동기화"
-  importance: "High"
+  description: "서버로부터 플레이어 이동 동기화 (가장 빈번)"
+  importance: "Critical"
   last_updated: "2026-05-30"
   fields:
     - name: "packet_id"
@@ -41,8 +40,8 @@
   category: "Movement"
   length: 6
   direction: "C→S"
-  description: "클라이언트 → 서버 이동 요청 (마우스 클릭 이동)"
-  importance: "High"
+  description: "클라이언트 이동 요청 (마우스 클릭)"
+  importance: "Critical"
   last_updated: "2026-05-30"
   fields:
     - name: "packet_id"
@@ -58,13 +57,106 @@
       size: 1
       type: "uint8"
 
-# 앞으로 추가될 패킷 예시
-# 0x009F:
-#   name: "ZC_NOTIFY_GROUNDSKILL"
-#   category: "Skill"
-#   length: "variable"
-#   direction: "S→C"
-#   description: "스킬 이펙트 표시"
-#   importance: "Medium"
-#   last_updated: "2026-..."
-#   fields: []
+0x09FF:
+  name: "ZC_ENTITY_INFO"
+  category: "Entity"
+  length: "variable"
+  direction: "S→C"
+  description: "엔티티(플레이어, 몹, NPC) 상세 정보 업데이트 - 가장 중요한 패킷"
+  importance: "Critical"
+  last_updated: "2026-05-30"
+  fields:
+    - name: "packet_id"
+      offset: 0
+      size: 2
+      type: "uint16"
+    - name: "object_type"
+      offset: 2
+      size: 1
+      type: "uint8"
+    - name: "object_id"
+      offset: 3
+      size: 4
+      type: "uint32"
+    - name: "position"
+      offset: 7
+      size: 3
+      type: "packed_coord"
+    - name: "speed"
+      offset: 10
+      size: 2
+      type: "uint16"
+    - name: "body_state"
+      offset: 12
+      size: 2
+      type: "uint16"
+    - name: "health_state"
+      offset: 14
+      size: 2
+      type: "uint16"
+    - name: "effect_state"
+      offset: 16
+      size: 4
+      type: "uint32"
+    - name: "job_id"
+      offset: 20
+      size: 2
+      type: "uint16"
+
+0x09FD:
+  name: "ZC_INVENTORY_ITEMLIST"
+  category: "Inventory"
+  length: "variable"
+  direction: "S→C"
+  description: "인벤토리 아이템 목록 업데이트 (0x09FF와 자주 짝으로 등장)"
+  importance: "High"
+  last_updated: "2026-05-30"
+  fields:
+    - name: "packet_id"
+      offset: 0
+      size: 2
+      type: "uint16"
+    - name: "item_count"
+      offset: 2
+      size: 2
+      type: "uint16"
+
+0x00B0:
+  name: "ZC_PAR_CHANGE"
+  category: "Status"
+  length: "variable"
+  direction: "S→C"
+  description: "플레이어 상태 정보 변경 (HP, SP, EXP, 스탯 등)"
+  importance: "High"
+  last_updated: "2026-05-30"
+  fields: []
+
+0x0080:
+  name: "ZC_NOTIFY_PLAYERSTATUS"
+  category: "Status"
+  length: "variable"
+  direction: "S→C"
+  description: "엔티티 HP/SP/상태 변화 알림"
+  importance: "High"
+  last_updated: "2026-05-30"
+  fields: []
+
+0x0ADF:
+  name: "ZC_USE_SKILL"
+  category: "Skill"
+  length: 58
+  direction: "S→C"
+  description: "스킬 사용 효과 / 이펙트"
+  importance: "Medium"
+  last_updated: "2026-05-30"
+  fields: []
+
+0x08C8:
+  name: "ZC_EQUIPMENT_ITEMLIST"
+  category: "Inventory"
+  length: 34
+  direction: "S→C"
+  description: "장비 및 아이템 리스트"
+  importance: "Medium"
+  last_updated: "2026-05-30"
+  fields: []
