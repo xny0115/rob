@@ -1,0 +1,298 @@
+version: "8.8"
+last_updated: "2026-06-02"
+completion: "약 95% (Gemini Hybrid Defensive Schema 적용)"
+description: "원본 백업본 기반 최종 통합. note와 fields 설명 최대한 유지 + Container/Validation Policy 추가"
+
+packets:
+
+  # ==================== Movement ====================
+  0x0087:
+    name: "ZC_NOTIFY_PLAYERMOVE"
+    display_name: "엔티티 이동"
+    category: "Movement"
+    length: 12
+    direction: "S→C"
+    importance: "Critical"
+    interpretable: true
+    type: "STANDARD"
+    validation_policy: "PERFORMANCE"
+    look_ahead_depth: 3
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "move_start_time"
+        offset: 2
+        size: 4
+        type: "uint32"
+      - name: "start_pos"
+        offset: 6
+        size: 3
+        type: "packed_coord"
+        note: "decode_packed_coord 방식 적용"
+      - name: "end_pos"
+        offset: 9
+        size: 3
+        type: "packed_coord"
+        note: "실제로는 direction 정보가 섞여 있을 수 있음"
+
+  0x035F:
+    name: "CZ_REQUEST_MOVE"
+    display_name: "이동 요청"
+    category: "Movement"
+    length: 6
+    direction: "C→S"
+    importance: "Medium"
+    interpretable: false
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "dest_pos"
+        offset: 2
+        size: 3
+        type: "packed_coord"
+
+  # ==================== Entity ====================
+  0x09FF:
+    name: "ZC_NOTIFY_STANDENTRY"
+    display_name: "엔티티 등장 (Stand Entry)"
+    category: "Entity"
+    length: -1
+    direction: "S→C"
+    importance: "Critical"
+    interpretable: true
+    type: "STANDARD"
+    validation_policy: "STRICT"
+    look_ahead_depth: 2
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "unit_type"
+        offset: 4
+        size: 1
+        type: "uint8"
+        note: |
+          ★ 핵심 식별자
+          - 0 = PC
+          - 1 = NPC
+          - 5 = Monster (자동사냥 주요 타겟)
+          - 6 = Pet / Homunculus
+      - name: "object_id"
+        offset: 5
+        size: 4
+        type: "uint32"
+      - name: "job_id"
+        offset: 9
+        size: 2
+        type: "uint16"
+        note: "items.txt와 연계하여 이름 보정 우선 적용"
+      - name: "position"
+        offset: 63
+        size: 3
+        type: "packed_coord"
+        note: "decode_packed_coord 방식 적용"
+      - name: "name"
+        offset: "dynamic (35~100)"
+        size: "variable"
+        type: "string"
+        note: |
+          ★ 가변 필드 (가장 중요)
+          - unit_type 5(Monster) 기준 38~70 바이트 사이 시작
+          - Null/FF 패딩 제거 후 cp949 디코딩
+          - items.txt job_id 매칭 → 실패 시 바이트 파싱 fallback
+
+  0x09FD:
+    name: "ZC_NOTIFY_MOVEENTRY"
+    display_name: "엔티티 이동 등장"
+    category: "Entity"
+    length: -1
+    direction: "S→C"
+    importance: "High"
+    interpretable: true
+    type: "STANDARD"
+    validation_policy: "STRICT"
+    look_ahead_depth: 2
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "unit_type"
+        offset: 4
+        size: 1
+        type: "uint8"
+      - name: "object_id"
+        offset: 5
+        size: 4
+        type: "uint32"
+      - name: "job_id"
+        offset: 9
+        size: 2
+        type: "uint16"
+      - name: "name"
+        offset: "dynamic"
+        size: "variable"
+        type: "string"
+
+  # ==================== 소멸 ====================
+  0x0080:
+    name: "ZC_NOTIFY_VANISH"
+    display_name: "엔티티 소멸"
+    category: "Entity"
+    length: 7
+    direction: "S→C"
+    importance: "High"
+    interpretable: true
+    type: "STANDARD"
+    validation_policy: "PERFORMANCE"
+    look_ahead_depth: 2
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "object_id"
+        offset: 2
+        size: 4
+        type: "uint32"
+      - name: "type"
+        offset: 6
+        size: 1
+        type: "uint8"
+
+  # ==================== 컨테이너 ====================
+  0x0317:
+    name: "ZC_BULK_ENTITY_UPDATE"
+    display_name: "대량 엔티티 업데이트"
+    category: "System"
+    length: -1
+    direction: "S→C"
+    importance: "Critical"
+    interpretable: true
+    type: "CONTAINER"
+    validation_policy: "STRICT"
+    look_ahead_depth: 1
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "packet_length"
+        offset: 2
+        size: 2
+        type: "uint16"
+      - name: "count"
+        offset: 4
+        size: 2
+        type: "uint16"
+      - name: "entities"
+        offset: 6
+        size: "variable"
+        type: "entity_block[]"
+        note: |
+          ★ 핵심 복합 컨테이너
+          - 내부에 0x09FF, 0x0087, 0x0080 등이 연속으로 들어있음
+          - Sub-Opcode 기반 재귀적/순차적 파싱 필요
+
+  # ==================== 상태 변화 ====================
+  0x00B0:
+    name: "ZC_PAR_CHANGE"
+    display_name: "상태 변화"
+    category: "Status"
+    length: 8
+    direction: "S→C"
+    importance: "High"
+    interpretable: true
+    type: "STANDARD"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 1
+    fields:
+      - name: "packet_id"
+        offset: 0
+        size: 2
+        type: "uint16"
+      - name: "var_id"
+        offset: 2
+        size: 2
+        type: "uint16"
+      - name: "value"
+        offset: 4
+        size: 4
+        type: "int32"
+
+  # ==================== 예외 처리 대상 ====================
+  0x0000:
+    name: "UNKNOWN_HEARTBEAT"
+    display_name: "Heartbeat / Keep Alive"
+    category: "System"
+    length: 6
+    direction: "?"
+    importance: "Low"
+    interpretable: false
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+    note: "분석 제외 추천. 서버-클라이언트 간 생존 확인용"
+
+  0x0360:
+    name: "CZ_REQUEST_TIME"
+    display_name: "시간 요청"
+    category: "System"
+    length: 7
+    direction: "C→S"
+    importance: "Low"
+    interpretable: false
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+
+  0x007F:
+    name: "ZC_NOTIFY_TIME"
+    display_name: "서버 시간 응답"
+    category: "System"
+    length: 6
+    direction: "S→C"
+    importance: "Low"
+    interpretable: false
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+
+  # 기타 자주 등장하는 패킷 (원본에 있던 내용 최대한 반영)
+  0x0437:
+    name: "UNKNOWN"
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+
+  0x0088:
+    name: "ZC_NOTIFY_PLAYERMOVE2"
+    type: "STANDARD"
+    validation_policy: "PERFORMANCE"
+    look_ahead_depth: 2
+
+  0x09CF:
+    name: "UNKNOWN_SYSTEM"
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+
+  0x09D0:
+    name: "UNKNOWN_SYSTEM"
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0
+
+  0x0C3A:
+    name: "UNKNOWN"
+    type: "IGNORE"
+    validation_policy: "LIGHT"
+    look_ahead_depth: 0

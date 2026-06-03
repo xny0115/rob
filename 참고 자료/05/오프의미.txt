@@ -1,0 +1,1591 @@
+# =====================================================
+# recvpackets_annotated_kRO.txt
+# 원본: 사용자가 제공한 recvpackets.txt (kRO 서버)
+# 최대한 의미 분석하여 주석 추가 (OpenKore, rAthena, kRO 기반)
+# -1 = 가변 길이 패킷
+# =====================================================
+
+0064 55     # AC_ACCEPT_LOGIN - 계정 서버 로그인 성공 (캐릭터 선택으로 이동)
+0065 17     # AC_NOTIFY_ERROR - 오류 알림 또는 Char Server 정보
+0066 3      # AC_REQ_ERROR - 로그인 실패 응답
+0067 37     # AC_ACCEPT_LOGIN2 - 캐릭터 서버 정보
+0068 46     # AC_LOGIN_ERROR - 로그인 에러
+0069 -1     # AC_LOGIN_OTP or 캐릭터 리스트 (가변)
+006A 23     # AC_REFUSE_LOGIN - 로그인 거부 이유
+006B -1     # AC_ACCEPT_LOGIN - 캐릭터 리스트 전체 (가변, 매우 중요)
+006C 3      # OTP / 보안 관련
+006D 157    # AC_LOGIN_OTP - OTP 토큰 관련
+006E 3      # Unknown
+006F 2      # Unknown
+0070 3      # Unknown
+0071 28     # Unknown
+0072 22     # Unknown
+0073 11     # ZC_ACCEPT_ENTER - Zone 서버(맵) 접속 성공 (매우 중요)
+0074 3      # Unknown
+0075 -1     # 가변 패킷
+0076 9      # Unknown
+0077 5      # Unknown
+0078 55     # Unknown
+0079 53     # Unknown
+007A 58     # Unknown
+007B 60     # Unknown
+007C 44     # Unknown (인벤 관련?)
+007D 2      # ZC_ACK_SELECT_DEALTYPE - NPC 거래 선택 ACK
+007E 46     # Unknown
+007F 6      # Unknown
+0080 7      # Unknown
+0081 3      # Unknown
+0082 2      # Unknown
+0083 2      # Unknown
+0084 2      # Unknown
+0085 10     # Unknown
+0086 16     # Unknown
+0087 12     # Unknown
+0088 10     # Unknown
+0089 11     # Unknown
+008A 29     # Unknown
+008B 23     # Unknown
+008C 14     # Unknown
+008D -1     # ZC_CHAT_MSG - 일반 채팅 메시지 (가변, 매우 중요)
+008E -1     # ZC_BROADCAST - 서버 공지/브로드캐스트
+0090 7      # Unknown
+0091 22     # ZC_NOTIFY_PLAYERMOVE / ZC_SPAWN_PLAYER - 플레이어, 몬스터 등장
+0092 28     # ZC_NOTIFY_GROUNDSKILL - 바닥 스킬 효과
+0093 2      # Unknown
+0094 19     # Unknown
+0095 30     # ZC_ACK_REQNAME - 이름 요청 응답
+0096 -1     # 가변 패킷
+0097 -1     # 가변 패킷
+0098 3      # Unknown
+0099 -1     # 가변 패킷
+009A -1     # 가변 패킷
+009B 34     # Unknown
+009C 9      # Unknown
+009D 19     # Unknown
+009E 19     # Unknown
+009F 20     # Unknown
+00A0 33     # Unknown
+00A1 6      # Unknown
+00A2 14     # Unknown
+00A3 -1     # 가변 패킷
+00A4 -1     # 가변 패킷
+00A5 -1     # 가변 패킷
+00A6 -1     # 가변 패킷
+00A7 9      # Unknown
+00A8 7      # Unknown
+00A9 6      # Unknown
+00AA 9      # Unknown
+00AB 4      # Unknown
+00AC 7      # Unknown
+00AE -1     # 가변 패킷
+00AF 6      # Unknown
+00B0 8      # Unknown
+00B1 8      # Unknown
+00B2 3      # Unknown
+00B3 3      # Unknown
+00B4 -1     # 가변 패킷
+00B5 6      # Unknown
+00B6 6      # Unknown
+00B7 -1     # 가변 패킷
+00B8 7      # Unknown
+00B9 6      # Unknown
+00BA 2      # Unknown
+00BB 5      # Unknown
+00BC 6      # Unknown
+00BD 44     # ZC_INVENTORY_LIST - 인벤토리 아이템 목록
+00BE 5      # ZC_USE_ITEM_ACK - 아이템 사용 결과
+00BF 3      # Unknown
+00C0 7      # ZC_NPC_CHAT - NPC 대화 시작
+00C1 2      # Unknown
+00C2 6      # Unknown
+00C3 8      # ZC_CLOSE_DIALOG - NPC 대화 종료
+00C4 6      # ZC_MENU_LIST - NPC 선택지
+00C5 7      # Unknown
+00C6 -1     # 가변 패킷
+00C7 -1     # 가변 패킷
+00C8 -1     # 가변 패킷
+00C9 -1     # 가변 패킷
+00CA 3      # Unknown
+00CB 3      # Unknown
+00CC 6      # Unknown
+00CD 3      # Unknown
+00CE 2      # Unknown
+00CF 27     # Unknown
+00D0 3      # Unknown
+00D1 4      # Unknown
+00D2 4      # Unknown
+00D3 2      # Unknown
+00D4 -1     # 가변 패킷
+00D5 -1     # 가변 패킷
+00D6 3      # Unknown
+00D7 -1     # 가변 패킷
+00D8 6      # Unknown
+00D9 14     # Unknown
+00DA 3      # Unknown
+00DB -1     # 가변 패킷
+00DC 28     # Unknown
+00DD 29     # Unknown
+00DE -1     # 가변 패킷
+00DF -1     # 가변 패킷
+00E0 30     # Unknown
+00E1 30     # Unknown
+00E2 26     # Unknown
+00E3 2      # Unknown
+00E4 6      # Unknown
+00E5 26     # Unknown
+00E6 3      # Unknown
+00E7 3      # Unknown
+00E8 8      # Unknown
+00E9 29     # 공격 실패 관련 (거리 부족 등)
+00EA 5      # Unknown
+00EB 2      # Unknown
+00EC 3      # Unknown
+00ED 2      # Unknown
+00EE 2      # Unknown
+00EF 2      # Unknown
+00F0 3      # ZC_NOTIFY_VANISH - 몬스터/플레이어 사라짐
+00F1 2      # Unknown
+00F2 6      # ZC_NOTIFY_ACT - 공격/스킬 행동 결과
+00F3 -1     # ZC_NOTIFY_CHAT - 파티/길드 채팅 (가변)
+00F4 31     # ZC_ITEM_ENTRY - 드랍 아이템 등장
+00F5 11     # Unknown
+00F6 8      # Unknown
+00F7 17     # Unknown
+00F8 2      # Unknown
+00F9 26     # Unknown
+00FA 3      # Unknown
+00FB -1     # 가변 패킷
+00FC 6      # Unknown
+00FD 27     # ZC_REQ_EXCHANGE_ITEM - 교환 요청
+00FE 30     # Unknown
+00FF 10     # Unknown
+0100 2      # Unknown
+0101 6      # Unknown
+0102 6      # Unknown
+0103 30     # Unknown
+0104 79     # ZC_SKILL_ENTRY - 스킬 이펙트
+0105 31     # ZC_USE_SKILL_ACK - 스킬 사용 결과
+0106 10     # Unknown
+0107 10     # Unknown
+0108 -1     # 가변 패킷
+0109 -1     # 가변 패킷
+010A 6      # Unknown
+010B 6      # Unknown
+010C 6      # Unknown
+010D 2      # Unknown
+010E 11     # Unknown
+010F -1     # 가변 패킷
+0110 14     # Unknown
+0111 39     # Unknown
+0112 4      # Unknown
+0113 25     # Unknown
+0114 31     # Unknown
+0115 35     # Unknown
+0116 17     # Unknown
+0117 18     # Unknown
+0118 2      # Unknown
+0119 13     # Unknown
+011A 15     # Unknown
+011B 20     # Unknown
+011C 68     # ZC_EQUIPMENT_LIST - 장비 목록
+011D 2      # Unknown
+011E 3      # Unknown
+011F 16     # Unknown
+0120 6      # Unknown
+0121 14     # Unknown
+0122 -1     # 가변 패킷
+0123 -1     # 가변 패킷
+0124 31     # Unknown
+0125 8      # Unknown
+0126 8      # Unknown
+0127 8      # Unknown
+0128 8      # Unknown
+0129 8      # Unknown
+012A 2      # Unknown
+012B 2      # Unknown
+012C 3      # Unknown
+012D 4      # Unknown
+012E 2      # Unknown
+012F -1     # 가변 패킷
+0130 6      # Unknown
+0131 86     # Unknown
+0132 6      # Unknown
+0133 -1     # 가변 패킷
+0134 -1     # 가변 패킷
+0135 7      # Unknown
+0136 -1     # 가변 패킷
+0137 6      # Unknown
+0138 3      # Unknown
+0139 16     # Unknown
+013A 4      # Unknown
+013B 4      # Unknown
+013C 4      # Unknown
+013D 6      # Unknown
+013E 24     # Unknown
+013F 26     # Unknown
+0140 22     # Unknown
+0141 14     # Unknown
+0142 6      # Unknown
+0143 10     # Unknown
+0144 23     # Unknown
+0145 19     # Unknown
+0146 6      # Unknown
+0147 39     # Unknown
+0148 8      # Unknown
+0149 9      # Unknown
+014A 6      # Unknown
+014B 27     # Unknown
+014C -1     # 가변 패킷
+014D 2      # Unknown
+014E 6      # Unknown
+014F 6      # Unknown
+0150 110    # Unknown
+0151 6      # Unknown
+0152 -1     # 가변 패킷
+0153 -1     # 가변 패킷
+0154 -1     # 가변 패킷
+0155 -1     # 가변 패킷
+0156 -1     # 가변 패킷
+0157 6      # Unknown
+0159 54     # Unknown
+015A 66     # Unknown
+015B 54     # Unknown
+015C 90     # Unknown
+015D 42     # Unknown
+015E 6      # Unknown
+015F 42     # Unknown
+0160 -1     # 가변 패킷
+0161 -1     # 가변 패킷
+0162 -1     # 가변 패킷
+0163 -1     # 가변 패킷
+0164 -1     # 가변 패킷
+0165 30     # Unknown
+0166 -1     # 가변 패킷
+0167 3      # Unknown
+0168 14     # Unknown
+0169 3      # Unknown
+016A 30     # Unknown
+016B 10     # Unknown
+016C 43     # Unknown
+016D 14     # Unknown
+016E 186    # ZC_GUILD_INFO - 길드 정보
+016F 182    # Unknown (길드 관련)
+0170 14     # Unknown
+0171 30     # ZC_GUILD_MEMBER_LIST - 길드 멤버 목록
+0172 10     # Unknown
+0173 3      # Unknown
+0174 -1     # 가변 패킷
+0175 6      # Unknown
+0176 106    # Unknown
+0177 -1     # 가변 패킷
+0178 4      # Unknown
+0179 5      # Unknown
+017A 4      # Unknown
+017B -1     # 가변 패킷
+017C 6      # Unknown
+017D 7      # Unknown
+017E -1     # 가변 패킷
+017F -1     # 가변 패킷
+0180 6      # Unknown
+0181 3      # Unknown
+0182 106    # Unknown
+0183 10     # Unknown
+0184 10     # Unknown
+0185 34     # Unknown
+0187 6      # Unknown
+0188 8      # Unknown
+0189 4      # Unknown
+018A 4      # Unknown
+018B 4      # Unknown
+018C 29     # Unknown
+018D -1     # 가변 패킷
+018E 18     # Unknown
+018F 8      # Unknown
+0190 23     # Unknown
+0191 27     # Unknown
+0192 24     # Unknown
+0193 2      # Unknown
+0194 30     # Unknown
+0195 102    # Unknown
+0196 9      # Unknown
+0197 4      # Unknown
+0198 8      # Unknown
+0199 4      # Unknown
+019A 14     # Unknown
+019B 10     # Unknown
+019C -1     # 가변 패킷
+019D 6      # Unknown
+019E 2      # Unknown
+019F 6      # Unknown
+01A0 3      # Unknown
+01A1 3      # Unknown
+01A2 37     # Unknown
+01A3 7      # Unknown
+01A4 11     # Unknown
+01A5 26     # Unknown
+01A6 -1     # 가변 패킷
+01A7 4      # Unknown
+01A8 4      # Unknown
+01A9 6      # Unknown
+01AA 10     # Unknown
+01AB 12     # Unknown
+01AC 6      # Unknown
+01AD -1     # 가변 패킷
+01AE 6      # Unknown
+01AF 4      # Unknown
+01B0 11     # Unknown
+01B1 7      # Unknown
+01B2 -1     # 가변 패킷
+01B3 67     # Unknown
+01B4 12     # Unknown
+01B5 18     # Unknown
+01B6 114    # Unknown
+01B7 6      # Unknown
+01B8 3      # Unknown
+01B9 6      # Unknown
+01BA 26     # Unknown
+01BB 26     # Unknown
+01BC 26     # Unknown
+01BD 26     # Unknown
+01BE 2      # Unknown
+01BF 3      # Unknown
+01C0 2      # Unknown
+01C1 14     # Unknown
+01C2 10     # Unknown
+01C3 -1     # ZC_PARTY_INFO - 파티 정보 (가변)
+01C4 32     # Unknown
+01C5 32     # Unknown
+01C6 4      # Unknown
+01C7 2      # Unknown
+01C8 15     # Unknown
+01C9 97     # Unknown
+01CA 3      # Unknown
+01CB 9      # Unknown
+01CC 9      # Unknown
+01CD 30     # Unknown
+01CE 6      # Unknown
+01CF 28     # Unknown
+01D0 8      # Unknown
+01D1 14     # Unknown
+01D2 10     # Unknown
+01D3 35     # Unknown
+01D4 6      # Unknown
+01D5 -1     # 가변 패킷
+01D6 4      # Unknown
+01D7 15     # ZC_EQUIP_ARROW - 화살 장착
+01D8 58     # Unknown
+01D9 57     # Unknown
+01DA 64     # Unknown
+01DB 2      # Unknown
+01DC -1     # 가변 패킷
+01DD 47     # Unknown
+01DE 33     # Unknown
+01DF 6      # Unknown
+01E0 30     # Unknown
+01E1 8      # Unknown
+01E2 34     # Unknown
+01E3 14     # Unknown
+01E4 2      # Unknown
+01E5 6      # Unknown
+01E6 26     # Unknown
+01E7 2      # Unknown
+01E8 28     # Unknown
+01E9 81     # Unknown
+01EA 6      # Unknown
+01EB 10     # Unknown
+01EC 26     # Unknown
+01ED 2      # Unknown
+01EE -1     # 가변 패킷
+01EF -1     # 가변 패킷
+01F0 -1     # 가변 패킷
+01F1 -1     # 가변 패킷
+01F2 20     # ZC_MVP_GETTING_ITEM - MVP 아이템 획득
+01F3 10     # Unknown
+01F4 32     # Unknown
+01F5 9      # Unknown
+01F6 34     # Unknown
+01F7 14     # Unknown
+01F8 2      # Unknown
+01F9 6      # Unknown
+01FA 48     # Unknown
+01FB 56     # Unknown
+01FC -1     # 가변 패킷
+01FD 25     # Unknown
+01FE 5      # Unknown
+01FF 10     # Unknown
+0200 26     # Unknown
+0201 -1     # 가변 패킷
+0202 26     # Unknown
+0203 10     # Unknown
+0204 18     # Unknown
+0205 26     # Unknown
+0206 35     # Unknown
+0207 34     # Unknown
+0208 14     # Unknown
+0209 36     # Unknown
+020A 10     # Unknown
+020D -1     # 가변 패킷
+020E 32     # Unknown
+020F 10     # Unknown
+0210 22     # Unknown
+0212 26     # Unknown
+0213 26     # Unknown
+0214 42     # Unknown
+0215 6      # Unknown
+0216 6      # Unknown
+0217 2      # Unknown
+0218 2      # Unknown
+0219 282    # ZC_STORE_ENTRY - 창고 아이템 목록
+021A 282    # ZC_CART_ENTRY - 카트 아이템 목록
+021B 10     # Unknown
+021C 10     # Unknown
+021D 6      # Unknown
+021E 6      # Unknown
+021F 66     # Unknown
+0220 10     # Unknown
+0221 -1     # 가변 패킷
+0222 6      # Unknown
+0223 10     # Unknown
+0224 10     # Unknown
+0225 2      # Unknown
+0226 282    # ZC_CART_ENTRY - 카트 아이템
+0227 18     # Unknown
+0228 18     # Unknown
+0229 15     # Unknown
+022A 62     # Unknown
+022B 61     # Unknown
+022C 69     # Unknown
+022D 5      # Unknown
+022E 73     # Unknown
+022F 7      # Unknown
+0230 12     # Unknown
+0231 26     # Unknown
+0232 9      # Unknown
+0233 11     # Unknown
+0234 6      # Unknown
+0235 -1     # 가변 패킷
+0236 10     # Unknown
+0237 2      # Unknown
+0238 282    # Unknown (창고/카트 관련)
+0239 11     # Unknown
+023A 4      # Unknown
+023B 36     # Unknown
+023C 6      # Unknown
+023D 6      # Unknown
+023E 8      # Unknown
+023F 2      # Unknown
+0240 -1     # 가변 패킷
+0241 6      # Unknown
+0242 -1     # 가변 패킷
+0243 6      # Unknown
+0244 6      # Unknown
+0245 3      # Unknown
+0246 4      # Unknown
+0247 8      # Unknown
+0248 -1     # 가변 패킷
+0249 3      # Unknown
+024A 70     # Unknown
+024B 4      # Unknown
+024C 8      # Unknown
+024D 12     # Unknown
+024E 6      # Unknown
+024F 10     # Unknown
+0250 3      # Unknown
+0251 34     # Unknown
+0252 -1     # 가변 패킷
+0253 3      # Unknown
+0254 3      # Unknown
+0255 5      # Unknown
+0256 5      # Unknown
+0257 8      # Unknown
+0258 2      # Unknown
+0259 3      # Unknown
+025A -1     # 가변 패킷
+025B 8      # Unknown
+025C 4      # Unknown
+025D 6      # Unknown
+025E 4      # Unknown
+025F 6      # Unknown
+0260 6      # Unknown
+0261 11     # Unknown
+0262 11     # Unknown
+0263 11     # Unknown
+0264 20     # Unknown
+0265 20     # Unknown
+0266 30     # Unknown
+0267 4      # Unknown
+0268 4      # Unknown
+0269 4      # Unknown
+026A 4      # Unknown
+026B 4      # Unknown
+026C 4      # Unknown
+026D 4      # Unknown
+026F 2      # Unknown
+0270 2      # Unknown
+0271 40     # Unknown
+0272 44     # Unknown
+0273 30     # Unknown
+0274 8      # Unknown
+0275 37     # Unknown
+0276 -1     # 가변 패킷
+0277 84     # Unknown
+0278 2      # Unknown
+0279 2      # Unknown
+027A -1     # 가변 패킷
+027B 14     # Unknown
+027C 60     # Unknown
+027D 62     # Unknown
+027E -1     # 가변 패킷
+027F 8      # Unknown
+0280 12     # Unknown
+0281 4      # Unknown
+0282 284    # ZC_INVENTORY_START - 확장 인벤토리 시작 (현대 kRO 중요)
+0283 6      # Unknown
+0284 14     # Unknown
+0285 6      # Unknown
+0286 4      # Unknown
+0287 -1     # 가변 패킷
+0288 -1     # 가변 패킷
+0289 12     # Unknown
+028A 18     # Unknown
+028B -1     # 가변 패킷
+028C 46     # Unknown
+028D 34     # Unknown
+028E 4      # Unknown
+028F 6      # Unknown
+0290 4      # Unknown
+0291 4      # Unknown
+0292 2      # Unknown
+0293 70     # Unknown
+0294 10     # Unknown
+0295 -1     # 가변 패킷
+0296 -1     # 가변 패킷
+0297 -1     # 가변 패킷
+0298 10     # Unknown
+0299 8      # Unknown
+029A 37     # Unknown
+029B 80     # Unknown
+029C 66     # Unknown
+029D -1     # 가변 패킷
+029E 11     # Unknown
+029F 3      # Unknown
+02A2 8      # Unknown
+02A5 8      # Unknown
+02A6 -1     # 가변 패킷
+02A7 -1     # 가변 패킷
+02AA 4      # Unknown
+02AB 36     # Unknown
+02AC 6      # Unknown
+02AD 8      # Unknown
+02B0 85     # Unknown
+02B1 -1     # 가변 패킷
+02B2 -1     # 가변 패킷
+02B3 107    # Unknown
+02B4 6      # Unknown
+02B5 -1     # 가변 패킷
+02B6 7      # Unknown
+02B7 7      # Unknown
+02B8 32     # Unknown
+02B9 191    # Unknown
+02BA 11     # Unknown
+02BB 8      # Unknown
+02BC 6      # Unknown
+02C1 -1     # 가변 패킷
+02C2 -1     # 가변 패킷
+02C4 26     # Unknown
+02C5 30     # Unknown
+02C6 30     # Unknown
+02C7 7      # Unknown
+02C8 3      # Unknown
+02C9 3      # Unknown
+02CA 3      # Unknown
+02CB 65     # Unknown
+02CC 4      # Unknown
+02CD 71     # Unknown
+02CE 10     # Unknown
+02CF 6      # Unknown
+02D0 -1     # 가변 패킷
+02D1 -1     # 가변 패킷
+02D2 -1     # 가변 패킷
+02D3 4      # Unknown
+02D4 39     # Unknown
+02D5 2      # Unknown
+02D6 6      # Unknown
+02D7 -1     # 가변 패킷
+02D8 10     # Unknown
+02D9 10     # Unknown
+02DA 3      # Unknown
+02DB -1     # 가변 패킷
+02DC -1     # 가변 패킷
+02DD 32     # Unknown
+02DE 6      # Unknown
+02DF 36     # Unknown
+02E0 34     # Unknown
+02E1 33     # Unknown
+02E2 20     # Unknown
+02E3 22     # Unknown
+02E4 11     # Unknown
+02E5 9      # Unknown
+02E6 6      # Unknown
+02E7 -1     # 가변 패킷
+02E8 -1     # 가변 패킷
+02E9 -1     # 가변 패킷
+02EA -1     # 가변 패킷
+02EB 13     # Unknown
+02EC 71     # Unknown
+02ED 63     # Unknown
+02EE 64     # Unknown
+02EF 8      # Unknown
+02F0 10     # Unknown
+02F1 2      # Unknown
+02F2 2      # Unknown
+02F3 -1     # 가변 패킷
+02F4 3      # Unknown
+02F5 7      # Unknown
+02F6 7      # Unknown
+035C 2      # Unknown
+035D -1     # 가변 패킷
+035E 2      # Unknown
+035F 5      # Unknown
+0360 6      # Unknown
+0361 5      # Unknown
+0362 6      # Unknown
+0363 6      # Unknown
+0364 8      # Unknown
+0365 8      # Unknown
+0366 10     # Unknown
+0367 31     # Unknown
+0368 6      # Unknown
+0369 6      # Unknown
+03DD 18     # Unknown
+03DE 18     # Unknown
+0436 23     # Unknown
+0437 7      # Unknown
+0438 10     # Unknown
+0439 8      # Unknown
+043D 8      # Unknown
+043E -1     # 가변 패킷
+043F 25     # Unknown
+0440 10     # Unknown
+0441 4      # Unknown
+0442 -1     # 가변 패킷
+0443 8      # Unknown
+0444 -1     # 가변 패킷
+0445 12     # Unknown
+0446 14     # Unknown
+0447 2      # Unknown
+0448 -1     # 가변 패킷
+0449 4      # Unknown
+044A 6      # Unknown
+044B 2      # Unknown
+07D7 8      # Unknown
+07D8 8      # Unknown
+07D9 268    # Unknown
+07DA 6      # Unknown
+07DB 8      # Unknown
+07DC 6      # Unknown
+07DD 54     # Unknown
+07DE 30     # Unknown
+07DF 54     # Unknown
+07E0 58     # Unknown
+07E1 15     # Unknown
+07E2 8      # Unknown
+07E3 6      # Unknown
+07E4 -1     # 가변 패킷
+07E5 4      # Unknown
+07E6 8      # Unknown
+07E7 32     # Unknown
+07E8 -1     # 가변 패킷
+07E9 5      # Unknown
+07EA 2      # Unknown
+07EB -1     # 가변 패킷
+07EC 8      # Unknown
+07ED 10     # Unknown
+07EE 6      # Unknown
+07EF 8      # Unknown
+07F0 6      # Unknown
+07F1 18     # Unknown
+07F2 8      # Unknown
+07F3 6      # Unknown
+07F4 3      # Unknown
+07F5 6      # Unknown
+07F6 14     # Unknown
+07F7 -1     # 가변 패킷
+07F8 -1     # 가변 패킷
+07F9 -1     # 가변 패킷
+07FA 8      # Unknown
+07FB 25     # Unknown
+07FC 10     # Unknown
+07FD -1     # 가변 패킷
+07FE 26     # Unknown
+0800 -1     # 가변 패킷
+0801 -1     # 가변 패킷
+0802 18     # Unknown
+0803 4      # Unknown
+0804 14     # Unknown
+0805 -1     # 가변 패킷
+0806 2      # Unknown
+0807 4      # Unknown
+0808 14     # Unknown
+0809 50     # Unknown
+080A 18     # Unknown
+080B 6      # Unknown
+080C 2      # Unknown
+080D 3      # Unknown
+080E 14     # Unknown
+080F 30     # Unknown
+0810 3      # Unknown
+0811 -1     # 가변 패킷
+0812 8      # Unknown
+0813 -1     # 가변 패킷
+0814 86     # Unknown
+0815 2      # Unknown
+0816 6      # Unknown
+0817 6      # Unknown
+0818 -1     # 가변 패킷
+0819 -1     # 가변 패킷
+081A 4      # Unknown
+081B 12     # Unknown
+081C 10     # Unknown
+081D 22     # Unknown
+081E 8      # Unknown
+081F -1     # 가변 패킷
+0820 11     # Unknown
+0821 2      # Unknown
+0822 9      # Unknown
+0823 -1     # 가변 패킷
+0824 8      # Unknown
+0825 -1     # 가변 패킷
+0827 6      # Unknown
+0828 14     # Unknown
+0829 12     # Unknown
+082A 10     # Unknown
+082B 6      # Unknown
+082C 10     # Unknown
+082D -1     # 가변 패킷
+0835 -1     # 가변 패킷
+0836 -1     # 가변 패킷
+0837 3      # Unknown
+0838 2      # Unknown
+0839 66     # Unknown
+083A 5      # Unknown
+083B 2      # Unknown
+083C 14     # Unknown
+083D 6      # Unknown
+083E 26     # Unknown
+0840 -1     # 가변 패킷
+0841 4      # Unknown
+0842 6      # Unknown
+0843 6      # Unknown
+0844 2      # Unknown
+0845 10     # Unknown
+0846 4      # Unknown
+0847 -1     # 가변 패킷
+0848 -1     # 가변 패킷
+0849 16     # Unknown
+084A 2      # Unknown
+084B 21     # Unknown
+084C 10     # Unknown
+084D 10     # Unknown
+084E 5      # Unknown
+084F 6      # Unknown
+0850 7      # Unknown
+0851 -1     # 가변 패킷
+0852 2      # Unknown
+0853 -1     # 가변 패킷
+0854 -1     # 가변 패킷
+0855 6      # Unknown
+0856 -1     # 가변 패킷
+0857 -1     # 가변 패킷
+0858 -1     # 가변 패킷
+0859 -1     # 가변 패킷
+085A 2      # Unknown (많은 2바이트 Unknown 패킷들)
+085B 2      # Unknown
+085C 2      # Unknown
+085D 2      # Unknown
+085E 2      # Unknown
+085F 2      # Unknown
+0860 2      # Unknown
+0861 2      # Unknown
+0862 2      # Unknown
+0863 2      # Unknown
+0864 2      # Unknown
+0865 2      # Unknown
+0866 2      # Unknown
+0867 2      # Unknown
+0868 2      # Unknown
+0869 2      # Unknown
+086A 2      # Unknown
+086B 2      # Unknown
+086C 2      # Unknown
+086D 2      # Unknown
+086E 2      # Unknown
+086F 2      # Unknown
+0870 2      # Unknown
+0871 2      # Unknown
+0872 2      # Unknown
+0873 2      # Unknown
+0874 2      # Unknown
+0875 2      # Unknown
+0876 2      # Unknown
+0877 2      # Unknown
+0878 2      # Unknown
+0879 2      # Unknown
+087A 2      # Unknown
+087B 2      # Unknown
+087C 2      # Unknown
+087D 2      # Unknown
+087E 2      # Unknown
+087F 2      # Unknown
+0880 2      # Unknown
+0881 2      # Unknown
+0882 2      # Unknown
+0883 2      # Unknown
+0884 2      # Unknown
+0885 2      # Unknown
+0886 2      # Unknown
+0887 2      # Unknown
+0888 2      # Unknown
+0889 2      # Unknown
+088A 2      # Unknown
+088B 2      # Unknown
+088C 2      # Unknown
+088D 2      # Unknown
+088E 2      # Unknown
+088F 2      # Unknown
+0890 2      # Unknown
+0891 2      # Unknown
+0892 2      # Unknown
+0893 2      # Unknown
+0894 2      # Unknown
+0895 2      # Unknown
+0896 2      # Unknown
+0897 2      # Unknown
+0898 2      # Unknown
+0899 2      # Unknown
+089A 2      # Unknown
+089B 2      # Unknown
+089C 2      # Unknown
+089D 2      # Unknown
+089E 2      # Unknown
+089F 2      # Unknown
+08A0 2      # Unknown
+08A1 2      # Unknown
+08A2 2      # Unknown
+08A3 2      # Unknown
+08A4 2      # Unknown
+08A5 2      # Unknown
+08A6 2      # Unknown
+08A7 2      # Unknown
+08A8 2      # Unknown
+08A9 2      # Unknown
+08AA 2      # Unknown
+08AB 2      # Unknown
+08AC 2      # Unknown
+08AD 2      # Unknown
+08AF 10     # Unknown
+08B0 17     # Unknown
+08B1 -1     # 가변 패킷
+08B2 -1     # 가변 패킷
+08B3 -1     # 가변 패킷
+08B4 2      # Unknown
+08B5 6      # Unknown
+08B6 3      # Unknown
+08B8 10     # Unknown
+08B9 12     # Unknown
+08BA 10     # Unknown
+08BB 8      # Unknown
+08BC 10     # Unknown
+08BD 8      # Unknown
+08BE 14     # Unknown
+08BF 8      # Unknown
+08C0 -1     # 가변 패킷
+08C1 2      # Unknown
+08C2 2      # Unknown
+08C3 10     # Unknown
+08C4 8      # Unknown
+08C5 6      # Unknown
+08C6 4      # Unknown
+08C7 -1     # 가변 패킷
+08C8 34     # Unknown
+08C9 2      # Unknown
+08CA -1     # 가변 패킷
+08CB -1     # 가변 패킷
+08CC 109    # Unknown
+08CD 10     # Unknown
+08CE 2      # Unknown
+08CF 10     # Unknown
+08D0 9      # Unknown
+08D1 7      # Unknown
+08D2 10     # Unknown
+08D3 10     # Unknown
+08D4 8      # Unknown
+08D5 -1     # 가변 패킷
+08D6 6      # Unknown
+08D7 28     # Unknown
+08D8 27     # Unknown
+08D9 30     # Unknown
+08DA 26     # Unknown
+08DB 27     # Unknown
+08DC 26     # Unknown
+08DD 27     # Unknown
+08DE 27     # Unknown
+08DF 50     # Unknown
+08E0 51     # Unknown
+08E1 51     # Unknown
+08E2 27     # Unknown
+08E3 157    # Unknown
+08E4 6      # Unknown
+08FC 30     # ZC_QUEST_LIST - 퀘스트 목록 관련
+08FD 6      # Unknown
+08FE -1     # 가변 패킷
+08FF 24     # Unknown
+0900 -1     # 가변 패킷
+0901 -1     # 가변 패킷
+0902 -1     # 가변 패킷
+0903 -1     # 가변 패킷
+0904 -1     # 가변 패킷
+0905 -1     # 가변 패킷
+0906 -1     # 가변 패킷
+0907 5      # Unknown
+0908 5      # Unknown
+090A 26     # Unknown
+090D -1     # 가변 패킷
+090E 2      # Unknown
+090F -1     # 가변 패킷
+0910 10     # Unknown
+0911 30     # Unknown
+0912 10     # Unknown
+0913 30     # Unknown
+0914 -1     # 가변 패킷
+0915 -1     # 가변 패킷
+0916 26     # Unknown
+0917 2      # Unknown
+0918 2      # Unknown
+0919 2      # Unknown
+091A 2      # Unknown
+091B 2      # Unknown
+091C 2      # Unknown
+091D 2      # Unknown
+091E 2      # Unknown
+091F 2      # Unknown
+0920 2      # Unknown
+0921 2      # Unknown
+0922 2      # Unknown
+0923 2      # Unknown
+0924 2      # Unknown
+0925 2      # Unknown
+0926 2      # Unknown
+0927 2      # Unknown
+0928 2      # Unknown
+0929 2      # Unknown
+092A 2      # Unknown
+092B 2      # Unknown
+092C 2      # Unknown
+092D 2      # Unknown
+092E 2      # Unknown
+092F 2      # Unknown
+0930 2      # Unknown
+0931 2      # Unknown
+0932 2      # Unknown
+0933 2      # Unknown
+0934 2      # Unknown
+0935 2      # Unknown
+0936 2      # Unknown
+0937 2      # Unknown
+0938 2      # Unknown
+0939 2      # Unknown
+093A 2      # Unknown
+093B 2      # Unknown
+093C 2      # Unknown
+093D 2      # Unknown
+093E 2      # Unknown
+093F 2      # Unknown
+0940 2      # Unknown
+0941 2      # Unknown
+0942 2      # Unknown
+0943 2      # Unknown
+0944 2      # Unknown
+0945 2      # Unknown
+0946 2      # Unknown
+0947 2      # Unknown
+0948 2      # Unknown
+0949 2      # Unknown
+094A 2      # Unknown
+094B 2      # Unknown
+094C 2      # Unknown
+094D 2      # Unknown
+094E 2      # Unknown
+094F 2      # Unknown
+0950 2      # Unknown
+0951 2      # Unknown
+0952 2      # Unknown
+0953 2      # Unknown
+0954 2      # Unknown
+0955 2      # Unknown
+0956 2      # Unknown
+0957 2      # Unknown
+0958 2      # Unknown
+0959 2      # Unknown
+095A 2      # Unknown
+095B 2      # Unknown
+095C 2      # Unknown
+095D 2      # Unknown
+095E 2      # Unknown
+095F 2      # Unknown
+0960 2      # Unknown
+0961 2      # Unknown
+0962 2      # Unknown
+0963 2      # Unknown
+0964 2      # Unknown
+0965 2      # Unknown
+0966 2      # Unknown
+0967 2      # Unknown
+0968 2      # Unknown
+0969 2      # Unknown
+096A 2      # Unknown
+096B 4      # Unknown
+096C 6      # Unknown
+096D -1     # 가변 패킷
+096E -1     # 가변 패킷
+096F 7      # Unknown
+0970 31     # Unknown
+0971 6      # Unknown
+0972 -1     # 가변 패킷
+0973 7      # Unknown
+0974 2      # Unknown
+0975 -1     # 가변 패킷
+0976 -1     # 가변 패킷
+0977 14     # Unknown
+0978 6      # Unknown
+0979 50     # Unknown
+097A -1     # 가변 패킷
+097B -1     # 가변 패킷
+097C 4      # Unknown
+097D 288    # Unknown
+097E 12     # Unknown
+097F -1     # 가변 패킷
+0980 7      # Unknown
+0981 -1     # 가변 패킷
+0982 7      # Unknown
+0983 29     # Unknown
+0984 28     # Unknown
+0985 -1     # 가변 패킷
+0986 10     # Unknown
+0987 -1     # 가변 패킷
+0988 6      # Unknown
+0989 2      # Unknown
+098A -1     # 가변 패킷
+098B 2      # Unknown
+098C 4      # Unknown
+098D -1     # 가변 패킷
+098E -1     # 가변 패킷
+098F -1     # 가변 패킷
+0990 41     # Unknown
+0991 -1     # 가변 패킷
+0992 -1     # 가변 패킷
+0993 -1     # 가변 패킷
+0994 -1     # 가변 패킷
+0995 -1     # 가변 패킷
+0996 -1     # 가변 패킷
+0997 -1     # 가변 패킷
+0998 8      # Unknown
+0999 11     # Unknown
+099A 9      # Unknown
+099B 8      # Unknown
+099C 6      # Unknown
+099D -1     # 가변 패킷
+099E 12     # Unknown
+099F -1     # 가변 패킷
+09A0 6      # Unknown
+09A1 2      # Unknown
+09A2 6      # Unknown
+09A3 -1     # 가변 패킷
+09A4 18     # Unknown
+09A5 7      # Unknown
+09A6 12     # Unknown
+09A7 10     # Unknown
+09A8 16     # Unknown
+09A9 10     # Unknown
+09AA 16     # Unknown
+09AB 6      # Unknown
+09AC -1     # 가변 패킷
+09AD 12     # Unknown
+09AE 19     # Unknown
+09AF 4      # Unknown
+09B0 10     # Unknown
+09B1 4      # Unknown
+09B2 10     # Unknown
+09B3 6      # Unknown
+09B4 6      # Unknown
+09B5 2      # Unknown
+09B6 6      # Unknown
+09B7 4      # Unknown
+09B8 6      # Unknown
+09B9 4      # Unknown
+09BA 2      # Unknown
+09BB 6      # Unknown
+09BC 6      # Unknown
+09BD 2      # Unknown
+09BE 2      # Unknown
+09BF 4      # Unknown
+09C1 10     # Unknown
+09C2 -1     # 가변 패킷
+09C3 10     # Unknown
+09C4 10     # Unknown
+09C5 1042   # ZC_EQUIPMENT_LIST2 / ZC_INVENTORY_LIST2 - 확장 인벤토리 + 장비 목록 (최근 kRO 핵심)
+09C6 -1     # 가변 패킷
+09C7 18     # Unknown
+09C8 -1     # 가변 패킷
+09C9 -1     # 가변 패킷
+09CA -1     # 가변 패킷
+09CB 17     # Unknown
+09CC -1     # 가변 패킷
+09CD 8      # Unknown
+09CE 102    # Unknown
+09CF -1     # 가변 패킷
+09D0 -1     # 가변 패킷
+09D1 14     # Unknown
+09D2 -1     # 가변 패킷
+09D3 -1     # 가변 패킷
+09D4 2      # Unknown
+09D5 -1     # 가변 패킷
+09D6 -1     # 가변 패킷
+09D7 -1     # 가변 패킷
+09D8 2      # Unknown
+09D9 4      # Unknown
+09DA -1     # 가변 패킷
+09DB -1     # 가변 패킷
+09DC -1     # 가변 패킷
+09DD -1     # 가변 패킷
+09DE -1     # 가변 패킷
+09DF 7      # Unknown
+09E0 -1     # 가변 패킷
+09E1 8      # Unknown
+09E2 8      # Unknown
+09E3 8      # Unknown
+09E4 8      # Unknown
+09E5 18     # Unknown
+09E6 24     # Unknown
+09E7 3      # Unknown
+09E8 11     # Unknown
+09E9 2      # Unknown
+09EA 11     # Unknown
+09EB -1     # 가변 패킷
+09EC -1     # 가변 패킷
+09ED 3      # Unknown
+09EE 11     # Unknown
+09EF 11     # Unknown
+09F0 -1     # 가변 패킷
+09F1 11     # Unknown
+09F2 12     # Unknown
+09F3 11     # Unknown
+09F4 12     # Unknown
+09F5 11     # Unknown
+09F6 11     # Unknown
+09F7 77     # Unknown
+09F8 -1     # 가변 패킷
+09F9 143    # Unknown
+09FA -1     # 가변 패킷
+09FB -1     # 가변 패킷
+09FC 6      # Unknown
+09FD -1     # 가변 패킷
+09FE -1     # 가변 패킷
+09FF -1     # 가변 패킷
+0A00 269    # Unknown
+0A01 3      # Unknown
+0A02 4      # Unknown
+0A03 2      # Unknown
+0A04 6      # Unknown
+0A05 63     # Unknown
+0A06 6      # Unknown
+0A07 9      # Unknown
+0A08 26     # Unknown
+0A09 55     # Unknown
+0A0A 57     # Unknown
+0A0B 57     # Unknown
+0A0C 66     # Unknown
+0A0E 14     # Unknown
+0A0F -1     # 가변 패킷
+0A10 -1     # 가변 패킷
+0A11 -1     # 가변 패킷
+0A12 27     # Unknown
+0A13 26     # Unknown
+0A14 10     # Unknown
+0A15 12     # Unknown
+0A16 26     # Unknown
+0A17 6      # Unknown
+0A18 14     # Unknown
+0A19 2      # Unknown
+0A1A 25     # Unknown
+0A1B 2      # Unknown
+0A1C -1     # 가변 패킷
+0A1D 2      # Unknown
+0A1E 3      # Unknown
+0A1F 2      # Unknown
+0A20 23     # Unknown
+0A21 3      # Unknown
+0A22 7      # Unknown
+0A23 -1     # 가변 패킷
+0A24 66     # Unknown
+0A25 6      # Unknown
+0A26 7      # Unknown
+0A27 8      # Unknown
+0A28 3      # Unknown
+0A29 6      # Unknown
+0A2A 6      # Unknown
+0A2B 14     # Unknown
+0A2C 12     # Unknown
+0A2D -1     # 가변 패킷
+0A2E 6      # Unknown
+0A2F 7      # Unknown
+0A30 106    # Unknown
+0A31 -1     # 가변 패킷
+0A32 2      # Unknown
+0A33 7      # Unknown
+0A34 6      # Unknown
+0A35 4      # Unknown
+0A36 7      # Unknown
+0A37 69     # ZC_ACK_WEAR_EQUIP_V5 - 장비 착용 응답 (최근 버전)
+0A38 3      # Unknown
+0A39 36     # Unknown
+0A3A 12     # Unknown
+0A3B -1     # 가변 패킷
+0A3C -1     # 가변 패킷
+0A3D 20     # Unknown
+0A3E -1     # 가변 패킷
+0A3F 11     # Unknown
+0A40 11     # Unknown
+0A41 18     # Unknown
+0A42 43     # Unknown
+0A43 85     # Unknown
+0A44 -1     # 가변 패킷
+0A46 14     # Unknown
+0A47 3      # Unknown
+0A48 2      # Unknown
+0A49 22     # Unknown
+0A4A 6      # Unknown
+0A4B 22     # Unknown
+0A4C 28     # Unknown
+0A4D -1     # 가변 패킷
+0A4E 6      # Unknown
+0A4F -1     # 가변 패킷
+0A50 4      # Unknown
+0A51 34     # Unknown
+0A52 20     # Unknown
+0A53 10     # Unknown
+0A54 -1     # 가변 패킷
+0A55 2      # Unknown
+0A56 6      # Unknown
+0A57 6      # Unknown
+0A58 8      # Unknown
+0A59 -1     # 가변 패킷
+0A5A 2      # Unknown
+0A5B 7      # Unknown
+0A5C 18     # Unknown
+0A5D 6      # Unknown
+0A68 3      # Unknown
+0A69 6      # Unknown
+0A6A 12     # Unknown
+0A6B -1     # 가변 패킷
+0A6C 7      # Unknown
+0A6D -1     # 가변 패킷
+0A6E -1     # 가변 패킷
+0A6F -1     # 가변 패킷
+0A70 2      # Unknown
+0A71 -1     # 가변 패킷
+0A72 61     # Unknown
+0A73 2      # Unknown
+0A74 8      # Unknown
+0A76 80     # Unknown
+0A77 15     # Unknown
+0A78 15     # Unknown
+0A79 -1     # 가변 패킷
+0A7B -1     # 가변 패킷
+0A7C -1     # 가변 패킷
+0A7D -1     # 가변 패킷
+0A7E -1     # 가변 패킷
+0A7F -1     # 가변 패킷
+0A80 6      # Unknown
+0A81 4      # Unknown
+0A82 46     # Unknown
+0A83 46     # Unknown
+0A84 94     # Unknown
+0A85 82     # Unknown
+0A86 -1     # 가변 패킷
+0A87 -1     # 가변 패킷
+0A88 2      # Unknown
+0A89 61     # Unknown
+0A8A 6      # Unknown
+0A8B 2      # Unknown
+0A8C 2      # Unknown
+0A8D -1     # 가변 패킷
+0A8E 2      # Unknown
+0A8F 2      # Unknown
+0A90 3      # Unknown
+0A91 -1     # 가변 패킷
+0A92 -1     # 가변 패킷
+0A93 3      # Unknown
+0A94 2      # Unknown
+0A95 4      # Unknown
+0A96 61     # Unknown
+0A97 8      # Unknown
+0A98 10     # Unknown
+0A99 4      # Unknown
+0A9A 10     # Unknown
+0A9B -1     # 가변 패킷
+0A9C 2      # Unknown
+0A9D 4      # Unknown
+0A9E 2      # Unknown
+0A9F 2      # Unknown
+0AA0 2      # Unknown
+0AA1 4      # Unknown
+0AA2 -1     # 가변 패킷
+0AA3 9      # Unknown
+0AA4 2      # Unknown
+0AA5 -1     # 가변 패킷
+0AA6 36     # Unknown
+0AA7 6      # Unknown
+0AA8 5      # Unknown
+0AA9 -1     # 가변 패킷
+0AAA -1     # 가변 패킷
+0AAB -1     # 가변 패킷
+0AAC 69     # Unknown
+0AAD 51     # Unknown
+0AAE 2      # Unknown
+0AAF 6      # Unknown
+0AB0 6      # Unknown
+0AB1 14     # Unknown
+0AB2 7      # Unknown
+0AB3 19     # Unknown
+0AB4 6      # Unknown
+0AB5 2      # Unknown
+0AB6 8      # Unknown
+0AB7 4      # Unknown
+0AB8 2      # Unknown
+0AB9 47     # Unknown
+0ABA 2      # Unknown
+0ABB 2      # Unknown
+0ABC -1     # 가변 패킷
+0ABD 10     # Unknown
+0ABE -1     # 가변 패킷
+0ABF -1     # 가변 패킷
+0AC0 26     # Unknown
+0AC1 26     # Unknown
+0AC2 -1     # 가변 패킷
+0AC3 2      # Unknown
+0AC4 -1     # 가변 패킷
+0AC5 156    # Unknown
+0AC6 156    # Unknown
+0AC7 156    # Unknown
+0AC8 2      # Unknown
+0AC9 -1     # 가변 패킷
+0ACA 3      # Unknown
+0ACB 12     # Unknown
+0ACC 18     # Unknown
+0ACD 23     # Unknown
+0ACE 4      # Unknown
+0ACF 68     # Unknown
+0AD0 11     # Unknown
+0AD1 -1     # 가변 패킷
+0AD2 30     # Unknown
+0AD3 -1     # 가변 패킷
+0AD4 -1     # 가변 패킷
+0AD5 2      # Unknown
+0AD6 2      # Unknown
+0AD7 8      # Unknown
+0AD8 8      # Unknown
+0AD9 -1     # 가변 패킷
+0ADA 32     # Unknown
+0ADB -1     # 가변 패킷
+0ADC 6      # Unknown
+0ADD 24     # Unknown
+0ADE 6      # Unknown
+0ADF 58     # Unknown
+0AE0 30     # Unknown
+0AE1 28     # Unknown
+0AE2 7      # Unknown
+0AE3 -1     # 가변 패킷
+0AE4 89     # Unknown
+0AE5 -1     # 가변 패킷
+0AE6 10     # Unknown
+0AE7 38     # Unknown
+0AE8 2      # Unknown
+0AE9 13     # Unknown
+0AEC 2      # Unknown
+0AED 2      # Unknown
+0AEE 2      # Unknown
+0AEF 2      # Unknown
+0AF0 10     # Unknown
+0AF1 102    # Unknown
+0AF2 40     # Unknown
+0AF3 -1     # 가변 패킷
+0AF4 11     # Unknown
+0AF5 3      # Unknown
+0AF6 88     # Unknown
+0AF7 32     # Unknown
+0AF8 11     # Unknown
+0AF9 6      # Unknown
+0AFA 58     # Unknown
+0AFB -1     # 가변 패킷
+0AFC 16     # Unknown
+0AFD -1     # 가변 패킷
+0AFE -1     # 가변 패킷
+0AFF -1     # 가변 패킷
+0B00 8      # Unknown
+0B01 56     # Unknown
+0B02 26     # Unknown
+0B03 -1     # 가변 패킷
+0B04 190    # Unknown
+0B05 63     # Unknown
+0B07 -1     # 가변 패킷
+0B08 -1     # 가변 패킷
+0B09 -1     # 가변 패킷
+0B0A -1     # 가변 패킷
+0B0B 4      # Unknown
+0B0C 155    # Unknown
+0B0D 10     # Unknown
+0B0E -1     # 가변 패킷
+0B0F -1     # 가변 패킷
+0B10 10     # Unknown
+0B11 4      # Unknown
+0B12 2      # Unknown
+0B13 48     # Unknown
+0B14 2      # Unknown
+0B15 7      # Unknown
+0B16 2      # Unknown
+0B17 3      # Unknown
+0B18 4      # Unknown
+0B19 2      # Unknown
+0B1A 29     # Unknown
+0B1B 2      # Unknown
+0B1C 2      # Unknown
+0B1D 2      # Unknown
+0B1E 14     # Unknown
+0B1F 14     # Unknown
+0B20 271    # Unknown
+0B21 13     # Unknown
+0B22 5      # Unknown
+0B23 6      # Unknown
+0B24 6      # Unknown
+0B25 6      # Unknown
+0B27 -1     # 가변 패킷
+0B28 3      # Unknown
+0B2B 11     # Unknown
+0B2C 3      # Unknown
+0B2D 11     # Unknown
+0B2E 4      # Unknown
+0B2F 73     # Unknown
+0B30 -1     # 가변 패킷
+0B31 17     # Unknown
+0B32 -1     # 가변 패킷
+0B33 17     # Unknown
+0B34 50     # Unknown
+0B35 3      # Unknown
+0B36 -1     # 가변 패킷
+0B37 -1     # 가변 패킷
+0B39 -1     # 가변 패킷
+0B3C 4      # Unknown
+0B3D -1     # 가변 패킷
+0B3E -1     # 가변 패킷
+0B3F 64     # Unknown
+0B40 -1     # 가변 패킷
+0B41 70     # Unknown
+0B42 62     # Unknown
+0B43 48     # Unknown
+0B44 58     # Unknown
+0B45 58     # Unknown
+0B46 10     # Unknown
+0B47 14     # Unknown
+0B48 18     # Unknown
+0B49 4      # Unknown
+0B4A 6      # Unknown
+0B4B 4      # Unknown
+0B4C 2      # Unknown
+0B4D -1     # 가변 패킷
+0B4E -1     # 가변 패킷
+0B4F 2      # Unknown
+0B50 2      # Unknown
+0B51 2      # Unknown
+0B52 2      # Unknown
+0B53 52     # Unknown
+0B54 8      # Unknown
+0B55 -1     # 가변 패킷
+0B56 -1     # 가변 패킷
+0B57 -1     # 가변 패킷
+0B58 2      # Unknown
+0B59 4      # Unknown
+0B5A -1     # 가변 패킷
+0B5B 14     # Unknown
+0B5C 2      # Unknown
+0B5D 10     # Unknown
+0B5E 33     # Unknown
+0B5F -1     # 가변 패킷
+0B60 -1     # 가변 패킷
+0B61 -1     # 가변 패킷
+0B62 -1     # 가변 패킷
+0B63 -1     # 가변 패킷
+0B64 -1     # 가변 패킷
+0B65 -1     # 가변 패킷
+0B66 26     # Unknown
+0B67 33     # Unknown
+0B68 12     # Unknown
+0B69 18     # Unknown
+0B6A -1     # 가변 패킷
+0B6B 14     # Unknown
+0B6C 12     # Unknown
+0B6D 6      # Unknown
+0B6E 14     # Unknown
+0B6F 177    # Unknown
+0B70 -1     # 가변 패킷
+0B71 177    # Unknown
+0B72 -1     # 가변 패킷
+0B73 8      # Unknown
+0B74 1026   # ZC_LONGPACKET - 현대 kRO 대용량 패킷 (매우 중요)
+0B75 1026   # ZC_LONGPACKET2 - 대용량 패킷
+0B76 77     # Unknown
+0B77 -1     # 가변 패킷
+0B78 -1     # 가변 패킷
+0B79 -1     # 가변 패킷
+0B7A -1     # 가변 패킷
+0B7B 118    # Unknown
+0B7C -1     # 가변 패킷
+0B7D -1     # 가변 패킷
+0B7E 60     # Unknown
+0B7F 10     # Unknown
+0B80 10     # Unknown
+0B8C -1     # 가변 패킷
+0B8D -1     # 가변 패킷
+0B8E 18     # Unknown
+0B8F 6      # Unknown
+0B90 2      # Unknown
+0B91 8      # Unknown
+0B92 5      # Unknown
+0B93 12     # Unknown
+0B94 14     # Unknown
+0B95 -1     # 가변 패킷
+0B96 26     # Unknown
+0B97 27     # Unknown
+0B98 6      # Unknown
+0B99 10     # Unknown
+0B9A 11     # Unknown
+0B9B 12     # Unknown
+0B9C 16     # Unknown
+0B9D 14     # Unknown
+0B9E 12     # Unknown
+0B9F 10     # Unknown
+0BA0 2      # Unknown
+0BA1 3      # Unknown
+0BA2 10     # Unknown
+0BA3 10     # Unknown
+0BA4 85     # Unknown
+0BA5 12     # Unknown
+0BA6 -1     # 가변 패킷
+0BA7 -1     # 가변 패킷
+0BA8 7      # Unknown
+0BA9 -1     # 가변 패킷
+0BAA 22     # Unknown
+0BAB 22     # Unknown
+0BAC 22     # Unknown
+0BAD 2      # Unknown
+0BAE 3      # Unknown
